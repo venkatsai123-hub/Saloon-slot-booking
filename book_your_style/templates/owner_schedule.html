@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Schedule</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Manage Schedule</h1>
+        <form method="POST">
+            <div class="mb-3">
+                <label for="weekday" class="form-label">Weekday</label>
+                <select class="form-control" id="weekday" name="weekday" required>
+                    <option value="0">Monday</option>
+                    <option value="1">Tuesday</option>
+                    <option value="2">Wednesday</option>
+                    <option value="3">Thursday</option>
+                    <option value="4">Friday</option>
+                    <option value="5">Saturday</option>
+                    <option value="6">Sunday</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="open_time" class="form-label">Open Time</label>
+                <input type="time" class="form-control" id="open_time" name="open_time" required>
+            </div>
+            <div class="mb-3">
+                <label for="close_time" class="form-label">Close Time</label>
+                <input type="time" class="form-control" id="close_time" name="close_time" required>
+            </div>
+            <div class="mb-3">
+                <label for="slot_interval" class="form-label">Slot Interval (mins)</label>
+                <input type="number" class="form-control" id="slot_interval" name="slot_interval" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Update Schedule</button>
+        </form>
+        <h2 class="mt-5">Existing Rules</h2>
+        <ul>
+            {% for rule in rules %}
+            <li>{{ rule.weekday }}: {{ rule.open_time }} - {{ rule.close_time }} ({{ rule.slot_interval }} mins)</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
